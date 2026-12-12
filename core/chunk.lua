@@ -18,18 +18,19 @@ chunk=class:extend({
 		{celx=96,cely=0,coins={{w=1,h=6,x=32,y=40},{w=2,h=2,x=72,y=56},{w=2,h=2,x=104,y=56}},rnd_cb=true, gifts={{x=40, y=16},{x=96, y=16}}},
 		{celx=112,cely=0,coins={{w=3,h=2,x=8,y=16},{w=3,h=2,x=56,y=16},{w=3,h=2,x=104,y=16},{w=4,h=2,x=0,y=88},{w=3,h=2,x=32,y=80},{w=3,h=2,x=56,y=72},{w=3,h=2,x=80,y=80},{w=3,h=2,x=104,y=88},},rnd_cb=true, gifts={{x=64, y=48}}},
 	},
-	real_pos=function(_ENV, entity)
-		local i = #pool >1 and entity.x >= pool[2].sx-8 and 2 or 1
-		local c = pool[i]
-		
-		local rx = c.celx*8
-		rx -= c.sx
-		rx += entity.x
+	-- map tile under a screen point, read from the chunk drawn there
+	tile=function(_ENV,px,py)
+		for c in all(pool) do
+			local dx=px-c.sx
+			if dx>=0 and dx<128 then
+				return mget(c.celx+dx\8,c.cely+(py-c.sy)\8)
+			end
+		end
+		return 0
+	end,
 
-		local ry = c.cely*8
-		ry -=c.sy
-		ry +=entity.y
-		return {chunk=i,x=rx,y=ry}
+	spawn=function(d,x)
+		chunk({sx=x,celx=d.celx,cely=d.cely,coins=d.coins,rnd_cb=d.rnd_cb,gifts=d.gifts})
 	end,
 
 	each=function(_ENV,method,...)
@@ -57,7 +58,7 @@ chunk=class:extend({
 				sprite = 48
 				value = 100
 			end
-			if sprite != nil and value != nil and color != nil then
+			if sprite != nil and value != nil then
 				gift({x=sx+g.x,y=sy+g.y,value=value,sprite=sprite})
 			end
 		end)
@@ -72,17 +73,8 @@ chunk=class:extend({
 			local d
 			repeat
 				d = rnd(def)
-			until d != def[1]
-			local cx = global.speed > 2 and rnd({16,32}) or d.celx
-			local cy = global.speed > 2 and 0 or d.cely
-			chunk({
-				sx = pool[#pool].sx+128,
-				celx=cx,--d.celx,
-				cely=cy,--d.cely,
-				coins=d.coins,
-				rnd_cb=d.rnd_cb,
-				gifts=d.gifts
-			})
+			until d != def[1] and (global.speed <= 2 or d.celx < 48)
+			spawn(d,pool[#pool].sx+128)
 		end
 		sx-=speed
 		if sx < -128 then
