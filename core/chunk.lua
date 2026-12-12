@@ -73,7 +73,8 @@ chunk=class:extend({
 			local d
 			repeat
 				d = rnd(def)
-			until d != def[1] and (global.speed <= 2 or d.celx < 48)
+			-- above speed 2 only jump-only chunks: celx 16,32,96,112
+			until d != def[1] and (global.speed <= 2 or abs(d.celx-64)>16)
 			spawn(d,pool[#pool].sx+128)
 		end
 		sx-=speed
