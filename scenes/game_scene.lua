@@ -23,30 +23,35 @@ game_scene=scene:extend({
 		end
 		if #snowball.pool == 0 and global.speed >= 1.2 and
 		(score.distance%100 == 0 or score.points % 1000 == 0 or score.coins %50 == 0)
-		then snowball({x=130,y=mid(16,rnd(16)*16,80)}) end
+		then snowball({x=130,y=rnd({16,32,48,64,80})}) end
 		logo_x-=speed
 		chunk:each("update")
 		entity:each("update")
 		entity:each("animate")
-		snowball:each("detect",player,function(obj)
-			player.is_dead = true
-			global.speed = 0
-			obj.spd = 0
-		end)
-		coin:each("detect",player,function(obj)
-			obj:destroy()
-			sfx(5)
-			score.addcoin()
-			for i=1,4 do
-				obj:create_spark()
-			end
-		end)
-		gift:each("detect",player,function(obj)
-			point_label({value=obj.value,x=obj.x,y=obj.y-8})
-			score.addpoints(obj.value)
-			obj:destroy()
-			sfx(9)
-		end)
+		if not player.is_dead then
+			snowball:each("detect",player,function(obj)
+				player.is_dead = true
+				global.speed = 0
+				obj.spd = 0
+			end)
+		end
+		-- no pickups after death (death anim still moves santa)
+		if not player.is_dead then
+			coin:each("detect",player,function(obj)
+				obj:destroy()
+				sfx(5)
+				score.addcoin()
+				for i=1,4 do
+					obj:create_spark()
+				end
+			end)
+			gift:each("detect",player,function(obj)
+				point_label({value=obj.value,x=obj.x,y=obj.y-8})
+				score.addpoints(obj.value)
+				obj:destroy()
+				sfx(9)
+			end)
+		end
 		score.adddistance()
 		if player.is_dead and go_time == 0 then
 			go_time = time()
