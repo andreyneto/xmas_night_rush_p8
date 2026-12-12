@@ -17,6 +17,11 @@ chunk=class:extend({
 		{celx=80,cely=0,coins={{w=16,h=2,x=0,y=88},{w=16,h=2,x=0,y=56},{w=16,h=2,x=0,y=32},{w=16,h=1,x=0,y=16}},rnd_cb=true, gifts={{x=64, y=48}}},
 		{celx=96,cely=0,coins={{w=1,h=6,x=32,y=40},{w=2,h=2,x=72,y=56},{w=2,h=2,x=104,y=56}},rnd_cb=true, gifts={{x=40, y=16},{x=96, y=16}}},
 		{celx=112,cely=0,coins={{w=3,h=2,x=56,y=32},{w=4,h=2,x=0,y=88},{w=3,h=2,x=32,y=80},{w=3,h=2,x=56,y=72},{w=3,h=2,x=80,y=80},{w=3,h=2,x=104,y=88},},rnd_cb=true, gifts={{x=64, y=48}}},
+		-- high speed only (cely=16): pits, one-way canes, no walls
+		{celx=16,cely=16,coins={{w=3,h=1,x=16,y=96},{w=3,h=1,x=56,y=56},{w=2,h=1,x=96,y=96}},gifts={{x=64,y=40}}},
+		{celx=32,cely=16,coins={{w=7,h=1,x=32,y=72},{w=2,h=1,x=104,y=96}},gifts={{x=48,y=48}}},
+		{celx=96,cely=16,coins={{w=3,h=1,x=24,y=72},{w=3,h=1,x=56,y=96},{w=3,h=1,x=88,y=72}},gifts={{x=64,y=56}}},
+		{celx=112,cely=16,coins={{w=6,h=1,x=32,y=80},{w=2,h=1,x=104,y=96}},gifts={{x=88,y=64}}},
 	},
 	-- map tile under a screen point, read from the chunk drawn there
 	tile=function(_ENV,px,py)
@@ -73,8 +78,9 @@ chunk=class:extend({
 			local d
 			repeat
 				d = rnd(def)
-			-- above speed 2 only jump-only chunks: celx 16,32,96,112
-			until d != def[1] and (global.speed <= 2 or abs(d.celx-64)>16)
+			-- up to speed 2 only cely 0 chunks; above it only jump-only
+			-- chunks: celx 16,32,96,112 of both map rows
+			until d != def[1] and (speed>2 and abs(d.celx-64)>16 or speed<=2 and d.cely==0)
 			spawn(d,pool[#pool].sx+128)
 		end
 		sx-=speed
