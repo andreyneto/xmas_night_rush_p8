@@ -33,6 +33,7 @@ game_scene=scene:extend({
 		if not player.is_dead then
 			snowball:each("detect",player,function(obj)
 				player.is_dead = true
+				player.ball = true
 				global.speed = 0
 				obj.spd = 0
 				for i=1,8 do dust({
@@ -71,10 +72,13 @@ game_scene=scene:extend({
 			setmusicspeed(16)
 			music(-1)
 			sfx(10)
-			-- impact: 4f hit-stop, 1 white frame, then 8f shake
-			global.hitstop=4
-			shake=8
-			flash=true
+			-- snowball: 4f hit-stop, 1 white frame, then 8f shake
+			-- wall: white frame only. pit: nothing
+			if player.ball then
+				global.hitstop=4
+				shake=8
+			end
+			flash=player.ball or player.wall
 		end
 		if go_time > 0 and time()-go_time>=3 then
 			log("game over")
