@@ -47,7 +47,7 @@ The `score` table in `main.lua` owns points, coins and distance, and calls `incr
 
 ### Persistence and text
 
-Save data uses `cartdata` slots through the getters in `core/utils.lua` (0 language, 1-3 high scores, 4-5 total coins as two numbers). Do not fix the typo in the cartdata id `"xmas_nigth_rush_f"`: renaming it wipes players' saves.
+Save data uses `cartdata` slots through the getters in `core/utils.lua` (0 language, 1-3 high scores, 4-5 total coins as two numbers, 6 unlocked achievements as a bitfield, 7 runs played). Do not fix the typo in the cartdata id `"xmas_nigth_rush_f"`: renaming it wipes players' saves.
 
 All UI text goes through the `strings` table in `core/utils.lua` as `{english, portuguese}` pairs, indexed with `language()`.
 

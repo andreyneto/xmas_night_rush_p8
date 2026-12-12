@@ -22,6 +22,9 @@ function high_score() return dget(1) end
 function high_distance() return dget(2) end
 function high_coins() return dget(3) end
 function total_coins() return {dget(4),dget(5)} end
+-- slot 6: unlocked achievements (bit i = achievement_list[i]), 7: runs played
+function unlocked() return dget(6) end
+function runs() return dget(7) end
 			
 strings={
 	achievements={"achievements", "conquistas"},
@@ -44,6 +47,25 @@ strings={
 	new_high_score={"new high score","novo recorde"},
 	game_over={"game over","valeu natalina"},
 	achievement_unlocked={"ACHIEVEMENT UNLOCKED","CONQUISTA DESBLOQUEADA"}
+}
+
+-- name en, name pt, goal en, goal pt, stat, target
+-- names fit the badge (22 chars), goals fit the list (28 chars)
+-- stats are built in achievement_manager:update. append only:
+-- the position is the saved bit
+achievement_list={
+	split"sleigh ride,passeio de treno,run 100m,corra 100m,d,100",
+	split"long night,noite longa,run 500m,corra 500m,d,500",
+	split"around the world,volta ao mundo,run 1500m,corra 1500m,d,1500",
+	split"pocket money,trocados,50 coins in one run,50 moedas numa corrida,c,50",
+	split"golden sack,saco de ouro,300 coins in one run,300 moedas numa corrida,c,300",
+	split"nice list,lista dos bonzinhos,1000 points in one run,1000 pontos numa corrida,p,1000",
+	split"busy elf,elfo ocupado,10 gifts in one run,10 presentes numa corrida,g,10",
+	split"golden gift,presente de ouro,grab a 1000 gift,pegue um presente de 1000,b,1000",
+	split"reindeer speed,velocidade de rena,reach top speed,chegue na velocidade maxima,s,2.45",
+	split"brain freeze,cabeca congelada,get hit by a snowball,leve uma bolada de neve,h,1",
+	split"piggy bank,cofrinho,1000 coins in total,1000 moedas no total,t,1000",
+	split"stubborn elf,elfo teimoso,play 25 runs,jogue 25 corridas,r,25",
 }
 
 function log(str, override)

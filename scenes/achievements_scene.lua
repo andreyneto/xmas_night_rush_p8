@@ -1,9 +1,16 @@
 achievements_scene=scene:extend({
-	init=function (_ENV)
-		
-	end,
+	top=0, -- first visible row
+	init=noop,
 
 	update=function(_ENV)
+		if btnp(⬇️) and top<#achievement_list-6 then
+			top+=1
+			sfx(7)
+		end
+		if btnp(⬆️) and top>0 then
+			top-=1
+			sfx(7)
+		end
 		if btnp(🅾️) then
 			scene:load(title_scene)
 			sfx(8)
@@ -11,14 +18,47 @@ achievements_scene=scene:extend({
 	end,
 
 	draw=function(_ENV)
-		printc("🅾️ "..strings.back[language()],112,7)
+		local l=language()
+		printc(strings.achievements[l],4,7,true)
+		for i=top+1,top+6 do
+			local a,y,on=achievement_list[i],(i-top)*15,unlocked()&1<<i>0
+			-- locked trophy drawn as a dark silhouette
+			if(not on) for c=1,15 do pal(c,5) end
+			spr(120,4,y+2)
+			pal()
+			prints(a[l],16,y,on and 10 or 6)
+			print(a[l+2],16,y+7,on and 7 or 13)
+		end
+		if(top>0) print("⬆️",119,4,6)
+		if(top<#achievement_list-6) print("⬇️",119,112,6)
+		printc("🅾️ "..strings.back[l],112,7)
 	end,
 })
 
+-- checks every frame; a goal unlocks once, saved in cartdata slot 6
 achievement_manager=class:extend({
-	init=function ()
-	end,
-	update=noop
+	update=function(_ENV)
+		local p,t=scene.current.player,total_coins()
+		local stats={
+			d=score.distance,
+			c=score.coins,
+			p=score.points,
+			g=score.gifts,
+			b=score.gift,
+			s=speed,
+			h=p and p.ball and 1 or 0,
+			-- total coins, capped: only small targets use it
+			t=t[1]>0 and 9999 or t[2],
+			r=runs(),
+		}
+		for i,a in ipairs(achievement_list) do
+			local bit=1<<i
+			if stats[a[5]]>=a[6] and unlocked()&bit==0 then
+				dset(6,unlocked()|bit)
+				achievement_badge({label=a[language()]})
+			end
+		end
+	end
 })
 
 achievement_badge=class:extend({

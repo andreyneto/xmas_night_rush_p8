@@ -30,11 +30,15 @@ score={
     points=0,
     coins=0,
 	steps=0,
+	gifts=0,
+	gift=0, -- best gift value this run
 	reset=function()
 		score.distance=0
 		score.points=0
 		score.coins=0
 		score.steps=0
+		score.gifts=0
+		score.gift=0
 	end,
 	addcoin=function()
 		if score.coins < 32767 then
@@ -90,7 +94,6 @@ function _init()
 	scene:load(title_scene)
 	log("_init", true)
 	foreground:init()
-	achievement_manager:init()
 end
 
 function _update()

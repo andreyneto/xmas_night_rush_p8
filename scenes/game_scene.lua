@@ -17,7 +17,6 @@ game_scene=scene:extend({
 	end,
 
 	update=function(_ENV)
-		-- if(btnp(4)) achievement_badge({label="012345678901234567890123456789"})
 		if(global.speed == 0 and btnp(1) and not player.is_dead) then
 			global.speed = 1
 		end
@@ -56,6 +55,8 @@ game_scene=scene:extend({
 			gift:each("detect",player,function(obj)
 				point_label({value=obj.value,x=obj.x,y=obj.y-8})
 				score.addpoints(obj.value)
+				score.gifts+=1
+				score.gift=max(score.gift,obj.value)
 				obj:destroy()
 				sfx(9)
 			end)
