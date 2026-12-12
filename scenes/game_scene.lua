@@ -22,9 +22,17 @@ game_scene=scene:extend({
 		end
 		if #snowball.pool == 0 and global.speed >= 1.2 and
 		(score.distance%100 == 0 or score.points % 1000 == 0 or score.coins %50 == 0)
-		-- intentionally biased: about 2 in 3 spawn at y=80, the lane that
-		-- threatens santa on the ground; the rest spread above (16..80)
-		then snowball({x=130,y=mid(16,rnd(256),80)}) end
+		-- start height: about 2 in 3 at y=80 (ground lane), the rest
+		-- above; the warning then aims at santa. above speed 2, 1 in 3
+		-- spawns are a burst: 2 balls (3 at max speed) that share one
+		-- aim and lock, fired 0.3s apart (one held jump clears them)
+		-- (same start y, so the burst moves and locks as one)
+		then
+			local y=mid(16,rnd(256),80)
+			for i=0,speed>2.05 and rnd()<0.33 and (speed>2.45 and 2 or 1) or 0 do
+				snowball({x=130,y=y,dl=i*0.3})
+			end
+		end
 		logo_x-=speed
 		chunk:each("update")
 		entity:each("update")
