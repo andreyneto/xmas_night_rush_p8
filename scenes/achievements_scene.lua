@@ -1,9 +1,10 @@
 achievements_scene=scene:extend({
 	top=0, -- first visible row
 	init=noop,
+	draw=noop,
 
 	update=function(_ENV)
-		if btnp(⬇️) and top<#achievement_list-6 then
+		if btnp(⬇️) and top<#achievement_list-5 then
 			top+=1
 			sfx(7)
 		end
@@ -17,20 +18,23 @@ achievements_scene=scene:extend({
 		end
 	end,
 
-	draw=function(_ENV)
+	-- hud runs after the foreground snow, so flakes never cover the list
+	hud=function(_ENV)
 		local l=language()
 		printc(strings.achievements[l],4,7,true)
-		for i=top+1,top+6 do
-			local a,y,on=achievement_list[i],(i-top)*15,unlocked()&1<<i>0
-			-- locked trophy drawn as a dark silhouette
+		rectfill(1,13,126,106,0)
+		rect(1,13,126,106,1)
+		for i=top+1,top+5 do
+			local a,y,on=achievement_list[i],(i-top)*18-2,unlocked()&1<<i>0
+			-- locked trophy drawn as a grey silhouette
 			if(not on) for c=1,15 do pal(c,5) end
-			spr(120,4,y+2)
+			spr(120,5,y+2)
 			pal()
-			prints(a[l],16,y,on and 10 or 6)
-			print(a[l+2],16,y+7,on and 7 or 13)
+			print(a[l],17,y,on and 10 or 6)
+			print(a[l+2],17,y+7,on and 7 or 13)
 		end
 		if(top>0) print("⬆️",119,4,6)
-		if(top<#achievement_list-6) print("⬇️",119,112,6)
+		if(top<#achievement_list-5) print("⬇️",119,112,6)
 		printc("🅾️ "..strings.back[l],112,7)
 	end,
 })
