@@ -158,7 +158,7 @@ santa=entity:extend({
 			})
 		end
 		if y >= 128
-		or collide_map(_ENV,"right",flags.ceiling) and x <= left_limit and not jumping
+		or collide_map(_ENV,"right",flags.ceiling) and x <= left_limit and vertical_speed >= 0
 		then
 			is_dead = true
 			global.speed = 0
