@@ -11,7 +11,8 @@ snowball=entity:extend({
 	pool={},
     anim=0,
     pl=false,
-    ud=false,
+    lk=false,
+    dl=0, -- extra fire delay (volleys)
     wrnsnd=false,
     shtsnd=false,
     init=function (_ENV)
@@ -20,15 +21,18 @@ snowball=entity:extend({
 			add(pool,_ENV)
 		end
         st=time()
-        ud=rnd({true,false})
     end,
     update=function (_ENV)
-        sht=st<time()-4
+        sht=st<time()-4-dl
         wrn=st<time()-3
-        if not wrn then
-            if (ud) then
-                y-=0.1
-            else y+=0.1 end
+        -- aim like a jetpack joyride missile: the warning follows
+        -- santa's height (world y, same camera as santa, so no
+        -- y_offset math) at most 1px/frame, then locks 0.3s (9f)
+        -- before the shot. +4 lines the ball's centre (y+4, as drawn)
+        -- up with santa's (y+8)
+        lk=st<time()-3.7
+        if not lk then
+            y+=mid(-1,scene.current.player.y+4-y,1)
         end
         if wrn and not wrnsnd then
             sfx(13)
@@ -74,7 +78,8 @@ snowball=entity:extend({
     draw=function (_ENV)
         if(not sht) then
             if wrn then
-                if(time()-anim>1/6) then
+                -- locked: blink twice as fast (3f vs 6f per toggle)
+                if(time()-anim>(lk and 1/15 or 1/6)) then
                     anim = time()
                     pl = not pl
                 end
