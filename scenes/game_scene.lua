@@ -23,7 +23,9 @@ game_scene=scene:extend({
 		end
 		if #snowball.pool == 0 and global.speed >= 1.2 and
 		(score.distance%100 == 0 or score.points % 1000 == 0 or score.coins %50 == 0)
-		then snowball({x=130,y=rnd({16,32,48,64,80})}) end
+		-- intentionally biased: about 2 in 3 spawn at y=80, the lane that
+		-- threatens santa on the ground; the rest spread above (16..80)
+		then snowball({x=130,y=mid(16,rnd(256),80)}) end
 		logo_x-=speed
 		chunk:each("update")
 		entity:each("update")
@@ -81,6 +83,14 @@ game_scene=scene:extend({
 		end
 	end,
 
+	-- called from _draw after the foreground snow: hud on top
+	hud=function(_ENV)
+		local locky = player.y_offset
+		counterh(5,4+locky,strings.DISTANCE,score.getdistance())
+		counterh(86,4+locky,strings.SCORE,score.getpoints(),48)
+		counterh(42,4+locky,strings.COINS,score.getcoins(),1)
+	end,
+
 	draw=function(_ENV)
 		local locky = player.y_offset
 		-- coin sprites 1..8 at 7.5fps (old per-coin timer: every 4 frames)
@@ -92,9 +102,6 @@ game_scene=scene:extend({
 		local pool=entity.pool
 		if(pool[#pool]!=player) add(pool,del(pool,player))
 		chunk:each("draw")
-		counterh(5,4+locky,strings.DISTANCE,score.getdistance())
-		counterh(86,4+locky,strings.SCORE,score.getpoints(),48)
-		counterh(42,4+locky,strings.COINS,score.getcoins(),1)
 		entity:each("draw")
 		if(logo_x > -128) then
 			spr(128,logo_x,32+locky,12,3)

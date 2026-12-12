@@ -108,7 +108,9 @@ function _draw()
 	-- no cls: background:draw() overwrites the whole screen
 	-- scene
 	background:draw()
+	bgsnow:each("draw")
 	scene.current:draw()
 	foreground:draw()
+	if(scene.current.hud) scene.current:hud()
 	achievement_badge:draw_first()
 end
