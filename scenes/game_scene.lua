@@ -21,7 +21,9 @@ game_scene=scene:extend({
 		end
 		if #snowball.pool == 0 and global.speed >= 1.2 and
 		(score.distance%100 == 0 or score.points % 1000 == 0 or score.coins %50 == 0)
-		then snowball({x=130,y=rnd({16,32,48,64,80})}) end
+		-- intentionally biased: about 2 in 3 spawn at y=80, the lane that
+		-- threatens santa on the ground; the rest spread above (16..80)
+		then snowball({x=130,y=mid(16,rnd(256),80)}) end
 		logo_x-=speed
 		chunk:each("update")
 		entity:each("update")
