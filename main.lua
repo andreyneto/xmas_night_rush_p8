@@ -44,19 +44,17 @@ score={
 		end
     end,
 	addpoints=function(value)
-		if score.points < 32767 then
-        	score.points += value or 0
-		end
+		score.points += min(value or 0, 32767 - score.points)
 		if(score.points % 100 == 0 ) then
 			increase_speed()
 		end
     end,
     adddistance=function()
-		if score.distance < 32767 then
-			score.steps+=speed
-			if score.steps >= 8 then
-				score.steps = 0
-				score.distance += speed
+		score.steps+=speed
+		if score.steps >= 8 then
+			score.steps -= 8
+			if score.distance < 32767 then
+				score.distance += 1
 				if(score.distance % 100 == 0 ) then
 					increase_speed()
 				end
