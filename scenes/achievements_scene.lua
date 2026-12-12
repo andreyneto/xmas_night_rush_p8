@@ -89,7 +89,7 @@ achievement_badge=class:extend({
 		if _ENV == pool[1] then
 			if(show_time == 0) then
 				if not sound_played then
-					sfx(11)
+					sfx(11,3) -- fixed channel: music uses 0-1
 					sound_played = true
 				end
 				if y<2 then
