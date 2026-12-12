@@ -50,7 +50,7 @@ background=class:extend({
             cloud({x=rnd(128),y=rnd(32),spd=1+rnd(2),w=32+rnd(32),clr=0})
         end
         for i=0,16 do
-            cloud({x=rnd(128),y=rnd(128),spd=1+rnd(2),w=32+rnd(32),clr=rnd({1,13})})
+            cloud({x=rnd(128),y=rnd(48),spd=1+rnd(2),w=32+rnd(32),clr=1})
         end
     end,
     draw=function(_ENV)
