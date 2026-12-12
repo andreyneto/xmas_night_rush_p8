@@ -80,10 +80,6 @@ function fill_number(number, limit)
     return numberString
 end
 
-function rndb(min, max)
-	return flr(rnd(max - min + 1)) + min
-end
-
 function pad(str,len,char)
 	char=char or "."
 	if (#str==len) return str

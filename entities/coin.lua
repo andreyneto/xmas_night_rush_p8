@@ -23,15 +23,6 @@ coin=entity:extend({
 			frames=4+rnd(4),
 		})
 	end,
-    randon=function(chunk)
-        local sy = chunk.sy
-        local sx = chunk.sx
-		for r=1,16 do
-			local cx = rndb(1,16)*8
-			local cy = rndb(2,12)*8
-			coin({x=cx+sx,y=cy+sy})
-		end
-    end,
     block=function(w, h, bx, by)
         for i=0, w-1 do
             for j=0, h-1 do
