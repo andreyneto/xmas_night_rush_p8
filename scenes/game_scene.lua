@@ -63,6 +63,8 @@ game_scene=scene:extend({
 
 	draw=function(_ENV)
 		local locky = player.y_offset
+		-- coin sprites 1..8 at 7.5fps (old per-coin timer: every 4 frames)
+		coin.frame=1+t()*7.5\1%8
 		add(entity.pool,del(entity.pool,player))
 		chunk:each("draw")
 		local gui = {
