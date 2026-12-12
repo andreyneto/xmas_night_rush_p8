@@ -5,6 +5,7 @@ game_scene=scene:extend({
 	init=function(_ENV)
 		log("_init Game")
 		score.reset()
+		global.friction=0.5
 		player=santa()
 		chunk()
 		local def = chunk.def[2]

@@ -4,6 +4,7 @@ game_over_scene=scene:extend({
 	new_highcoins=false,
 	new_highdistance=false,
 	init=function(_ENV)
+		camera()
 		gui = {
 			{strings.distance,score.getdistance(),0,0},
 			{strings.score,score.getpoints(),82,48},
