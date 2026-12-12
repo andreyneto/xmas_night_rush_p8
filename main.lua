@@ -1,7 +1,3 @@
--- config
-time_limit=30
-heart_count=50
-
 -- globals
 gravity=5
 friction=0.5
@@ -106,7 +102,7 @@ end
 
 function _draw()
 	-- background
-	cls(0)
+	-- no cls: background:draw() overwrites the whole screen
 	-- scene
 	background:draw()
 	scene.current:draw()

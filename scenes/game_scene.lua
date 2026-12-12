@@ -1,15 +1,13 @@
 game_scene=scene:extend({
 	logo_x=16,
 	go_time=0,
-	latest_speed=16,
 	init=function(_ENV)
 		log("_init Game")
 		score.reset()
+		global.friction=0.5
 		player=santa()
 		chunk()
-		local def = chunk.def[2]
-		def.sx=128
-		chunk(def)
+		chunk.spawn(chunk.def[2],128)
 		global.speed=0
 		go_time=0
 		logo_x=16
@@ -23,30 +21,35 @@ game_scene=scene:extend({
 		end
 		if #snowball.pool == 0 and global.speed >= 1.2 and
 		(score.distance%100 == 0 or score.points % 1000 == 0 or score.coins %50 == 0)
-		then snowball({x=130,y=mid(16,rnd(16)*16,80)}) end
+		then snowball({x=130,y=rnd({16,32,48,64,80})}) end
 		logo_x-=speed
 		chunk:each("update")
 		entity:each("update")
 		entity:each("animate")
-		snowball:each("detect",player,function(obj)
-			player.is_dead = true
-			global.speed = 0
-			obj.spd = 0
-		end)
-		coin:each("detect",player,function(obj)
-			obj:destroy()
-			sfx(5)
-			score.addcoin()
-			for i=1,4 do
-				obj:create_spark()
-			end
-		end)
-		gift:each("detect",player,function(obj)
-			point_label({value=obj.value,x=obj.x,y=obj.y-8})
-			score.addpoints(obj.value)
-			obj:destroy()
-			sfx(9)
-		end)
+		if not player.is_dead then
+			snowball:each("detect",player,function(obj)
+				player.is_dead = true
+				global.speed = 0
+				obj.spd = 0
+			end)
+		end
+		-- no pickups after death (death anim still moves santa)
+		if not player.is_dead then
+			coin:each("detect",player,function(obj)
+				obj:destroy()
+				sfx(5)
+				score.addcoin()
+				for i=1,4 do
+					obj:create_spark()
+				end
+			end)
+			gift:each("detect",player,function(obj)
+				point_label({value=obj.value,x=obj.x,y=obj.y-8})
+				score.addpoints(obj.value)
+				obj:destroy()
+				sfx(9)
+			end)
+		end
 		score.adddistance()
 		if player.is_dead and go_time == 0 then
 			go_time = time()
@@ -63,16 +66,18 @@ game_scene=scene:extend({
 
 	draw=function(_ENV)
 		local locky = player.y_offset
-		add(entity.pool,del(entity.pool,player))
+		-- coin sprites 1..8 at 7.5fps (old per-coin timer: every 4 frames)
+		coin.frame=1+t()*7.5\1%8
+		-- keep player last in the pool (drawn on top). this also makes
+		-- santa update after the other entities, which matters on the
+		-- death frame (santa sets speed=0 mid-pass), so the pool order
+		-- is kept; the o(n) del is only skipped when already last
+		local pool=entity.pool
+		if(pool[#pool]!=player) add(pool,del(pool,player))
 		chunk:each("draw")
-		local gui = {
-			{strings.DISTANCE,score.getdistance(),5},
-			{strings.SCORE,score.getpoints(),86,48},
-			{strings.COINS,score.getcoins(),42,1},
-		}
-		foreach(gui, function (i)
-			counterh(i[3],4+locky,i[1],i[2],i[4])
-		end)
+		counterh(5,4+locky,strings.DISTANCE,score.getdistance())
+		counterh(86,4+locky,strings.SCORE,score.getpoints(),48)
+		counterh(42,4+locky,strings.COINS,score.getcoins(),1)
 		entity:each("draw")
 		if(logo_x > -128) then
 			spr(128,logo_x,32+locky,12,3)

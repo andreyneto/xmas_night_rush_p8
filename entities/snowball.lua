@@ -7,7 +7,7 @@ snowball=entity:extend({
     sht=false,
     wrn=false,
     sprite=107,
-    spd=speed*5,
+    spd=4.5, -- fixed; was speed*5 at load (speed=0.9), never scaled
 	pool={},
     anim=0,
     pl=false,
@@ -35,7 +35,7 @@ snowball=entity:extend({
             wrnsnd=true
         end
         if sht then
-            if not shtsnd then sfx(12)
+            if not shtsnd then
                 sfx(12)
                 shtsnd = true
             end
@@ -43,18 +43,9 @@ snowball=entity:extend({
         end
         if x+w+32 < 0 then destroy(_ENV) end
     end,
-    draw=function (_ENV)
-        if(not sht) then
-            if wrn then
-                if(time()-anim>1/6) then
-                    anim = time()
-                    pl = not pl
-                end
-            end
-            if (pl) pal(8, 9, 0) pal(1,0,0)
-            spr(107,128-16,y-4,2,2)
-            pal()
-        else
+    -- runs after update each frame, before draw (same timing as before)
+    animate=function (_ENV)
+        if sht then
             dust({
                 x=x+4,
                 y=y+4,
@@ -78,6 +69,19 @@ snowball=entity:extend({
                 sy=0,
                 frames=2+rnd(4),
             })
+        end
+    end,
+    draw=function (_ENV)
+        if(not sht) then
+            if wrn then
+                if(time()-anim>1/6) then
+                    anim = time()
+                    pl = not pl
+                end
+            end
+            if (pl) pal(8, 9, 0) pal(1,0,0)
+            spr(107,128-16,y-4,2,2)
+            pal()
         end
     end,
 })

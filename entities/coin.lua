@@ -3,24 +3,18 @@ coin=entity:extend({
     y=64,
     w=8,
     h=8,
-    anim=0,
-    sprite=1,
+    -- shared animation frame (1..8), set once per frame by
+    -- game_scene.draw; all coins spin in sync
+    frame=1,
 	pool={},
     update=function (_ENV)
         x-=speed
         if x+w < 0 then destroy(_ENV) end
     end,
-    animate=function(_ENV)
-        if(time()-anim>1/8) then
-            anim = time()
-            sprite+=1
-            if(sprite>8) then
-                sprite=1
-            end
-        end
-    end,
+    -- false (not noop) so entity:each("animate") skips coins
+    animate=false,
     draw=function (_ENV)
-        spr(sprite, x, y)
+        spr(frame, x, y)
     end,
 	create_spark=function(_ENV)
 		spark({
@@ -29,15 +23,6 @@ coin=entity:extend({
 			frames=4+rnd(4),
 		})
 	end,
-    randon=function(chunk)
-        local sy = chunk.sy
-        local sx = chunk.sx
-		for r=1,16 do
-			local cx = rndb(1,16)*8
-			local cy = rndb(2,12)*8
-			coin({x=cx+sx,y=cy+sy})
-		end
-    end,
     block=function(w, h, bx, by)
         for i=0, w-1 do
             for j=0, h-1 do

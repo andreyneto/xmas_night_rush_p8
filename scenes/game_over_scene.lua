@@ -3,6 +3,7 @@ game_over_scene=scene:extend({
 	new_highcoins=false,
 	new_highdistance=false,
 	init=function(_ENV)
+		camera()
 		high_score = high_score()
 		high_distance = high_distance()
 		high_coins = high_coins()

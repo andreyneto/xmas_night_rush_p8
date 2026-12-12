@@ -31,6 +31,8 @@ title_scene=scene:extend({
 	selected=1,
 
 	init=function(_ENV)
+		camera()
+		global.speed=0.9
 		music(0)
 	end,
 

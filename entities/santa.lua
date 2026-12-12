@@ -158,7 +158,7 @@ santa=entity:extend({
 			})
 		end
 		if y >= 128
-		or collide_map(_ENV,"right",flags.ceiling) and x <= left_limit and not jumping
+		or collide_map(_ENV,"right",flags.ceiling) and x <= left_limit and vertical_speed >= 0
 		then
 			is_dead = true
 			global.speed = 0
@@ -204,9 +204,6 @@ santa=entity:extend({
 	end,
 
 	collide_map=function(_ENV,aim, flag)
-		local rp = chunk.real_pos(chunk, _ENV)
-		local x = rp.x
-		local y = rp.y
 		local x1=0    local y1=0
 		local x2=0    local y2=0
 		if aim=="left" then
@@ -225,14 +222,10 @@ santa=entity:extend({
 			x1=x+4      y1=y+h
 			x2=x+w-4    y2=y+h
 		 end
-		 --pixels to tiles
-		 x1/=8    y1/=8
-		 x2/=8    y2/=8
-		 
-		 if fget(mget(x1,y1), flag)
-		or fget(mget(x1,y2), flag)
-		or fget(mget(x2,y1), flag)
-		or fget(mget(x2,y2), flag) then
+		 if fget(chunk:tile(x1,y1), flag)
+		or fget(chunk:tile(x1,y2), flag)
+		or fget(chunk:tile(x2,y1), flag)
+		or fget(chunk:tile(x2,y2), flag) then
 			return true
 		else
 			return false
