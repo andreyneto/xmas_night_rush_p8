@@ -1,14 +1,8 @@
 game_over_scene=scene:extend({
-	gui={},
 	new_highscore=false,
 	new_highcoins=false,
 	new_highdistance=false,
 	init=function(_ENV)
-		gui = {
-			{strings.distance,score.getdistance(),0,0},
-			{strings.score,score.getpoints(),82,48},
-			{strings.coins,score.getcoins(),40,1},
-		}
 		high_score = high_score()
 		high_distance = high_distance()
 		high_coins = high_coins()
@@ -19,14 +13,9 @@ game_over_scene=scene:extend({
 		if new_highcoins then dset(3, score.coins) end
 		if new_highdistance then dset(2, score.distance) end
 		local total = total_coins()
-		for i=1,score.coins do
-			total[2] += 1
-			if(total[2] == 10000) then
-				total[1]+=1
-				total[2]=0
-			end
-		end
-		dset(4,total[1]) dset(5, total[2])
+		-- split coins so no intermediate value exceeds 19998
+		local c = total[2] + score.coins % 10000
+		dset(4, total[1] + score.coins \ 10000 + c \ 10000) dset(5, c % 10000)
 	end,
 -- 5050 73 30
 	update=function(_ENV)
