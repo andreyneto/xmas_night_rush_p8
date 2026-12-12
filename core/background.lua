@@ -38,6 +38,14 @@ background=class:extend({
          i+=1
          if i==gradsteps[i2+1] then i2+=1 end
         end
+        -- the gradient is static: draw it once and keep a copy
+        -- in user memory (0x8000), blitted back every frame in draw
+        for y=0,127 do
+        fillp(gradient[y+1][1])
+        line(0,y,127,y,gradient[y+1][2])
+        end
+        fillp()
+        memcpy(0x8000,0x6000,0x2000)
         for i=0,2 do
             cloud({x=rnd(128),y=rnd(32),spd=1+rnd(2),w=32+rnd(32),clr=0})
         end
@@ -49,11 +57,9 @@ background=class:extend({
         -- for i=1,#gradpal do
         -- pal(i-1, gradpal[i])
         -- end
-        for y=0,127 do
-        fillp(gradient[y+1][1])
-        line(0,y,127,y,gradient[y+1][2])
-        end
-        fillp()
+        -- full-screen blit of the gradient cached in init;
+        -- ignores camera, so the sky stays screen-anchored
+        memcpy(0x6000,0x8000,0x2000)
         cloud:each("draw")
     end,
     update=function(_ENV)
