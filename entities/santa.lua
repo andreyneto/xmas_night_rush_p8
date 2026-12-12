@@ -28,6 +28,7 @@ santa=entity:extend({
 	is_dead=false,
 
 	jump_time = 7,
+	jump_buffer=0,
 	jump_strenght=0,
 	jump_strenght_pulse=-10,
 	jump_strenght_long=-1,
@@ -43,8 +44,11 @@ santa=entity:extend({
 
 	parse_jump=function(_ENV)
 		local jump_pressed = btn(❎)
+		-- jump buffer: a new press (jumping holds last frame's button)
+		-- still starts the jump if santa can jump within 4 frames
+		jump_buffer = jump_pressed and not jumping and 5 or max(jump_buffer-1,0)
 
-		if jump_pressed and landed and not jumping then
+		if jump_buffer>0 and landed then
 			if collide_map(_ENV,"down",flags.ceiling) then
 				for i=1, 8 do dust({
 					x=x+rnd(i),
@@ -54,6 +58,7 @@ santa=entity:extend({
 			end
 
 			sfx(6)
+			jump_buffer=0
 			jump_strenght = jump_strenght_pulse - abs(horizontal_speed + mid(0,speed,3)) + horizontal_speed_max
 			landed = false
 			just_landed = false
