@@ -51,7 +51,7 @@ cloud=class:extend({
 		x -= spd*(speed>0 and speed or 1*0.1)
 		if x+w < 0 then
 			x = 128+w
-			y=rnd(clr == 0 and 32 or 128-8)
+			y=rnd(clr == 0 and 32 or 48)
 		end
 	end,
 	draw=function(_ENV)
@@ -98,3 +98,5 @@ snow=class:extend({
 		end
 	end,
 })
+-- background snow: own pool, drawn behind the level
+bgsnow=snow:extend({pool={}})

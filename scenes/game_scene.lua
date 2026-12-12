@@ -66,6 +66,14 @@ game_scene=scene:extend({
 		end
 	end,
 
+	-- called from _draw after the foreground snow: hud on top
+	hud=function(_ENV)
+		local locky = player.y_offset
+		counterh(5,4+locky,strings.DISTANCE,score.getdistance())
+		counterh(86,4+locky,strings.SCORE,score.getpoints(),48)
+		counterh(42,4+locky,strings.COINS,score.getcoins(),1)
+	end,
+
 	draw=function(_ENV)
 		local locky = player.y_offset
 		-- coin sprites 1..8 at 7.5fps (old per-coin timer: every 4 frames)
@@ -77,9 +85,6 @@ game_scene=scene:extend({
 		local pool=entity.pool
 		if(pool[#pool]!=player) add(pool,del(pool,player))
 		chunk:each("draw")
-		counterh(5,4+locky,strings.DISTANCE,score.getdistance())
-		counterh(86,4+locky,strings.SCORE,score.getpoints(),48)
-		counterh(42,4+locky,strings.COINS,score.getcoins(),1)
 		entity:each("draw")
 		if(logo_x > -128) then
 			spr(128,logo_x,32+locky,12,3)
