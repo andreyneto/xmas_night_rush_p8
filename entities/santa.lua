@@ -45,7 +45,10 @@ santa=entity:extend({
 	parse_jump=function(_ENV)
 		local jump_pressed = btn(❎)
 		-- jump buffer: a new press (jumping holds last frame's button)
-		-- still starts the jump if santa can jump within 4 frames
+		-- still starts the jump if santa can jump within 4 frames.
+		-- -1: buffered jump started already released, give it the one
+		-- extension step a 1-frame tap gets on its second frame
+		if (jump_buffer<0) jump_strenght+=jump_strenght_long
 		jump_buffer = jump_pressed and not jumping and 5 or max(jump_buffer-1,0)
 
 		if jump_buffer>0 and landed then
@@ -58,7 +61,7 @@ santa=entity:extend({
 			end
 
 			sfx(6)
-			jump_buffer=0
+			jump_buffer=jump_pressed and 0 or -1
 			jump_strenght = jump_strenght_pulse - abs(horizontal_speed + mid(0,speed,3)) + horizontal_speed_max
 			landed = false
 			just_landed = false
