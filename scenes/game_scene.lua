@@ -7,9 +7,7 @@ game_scene=scene:extend({
 		score.reset()
 		player=santa()
 		chunk()
-		local def = chunk.def[2]
-		def.sx=128
-		chunk(def)
+		chunk.spawn(chunk.def[2],128)
 		global.speed=0
 		go_time=0
 		logo_x=16
