@@ -114,6 +114,19 @@ game_scene=scene:extend({
 		-- is kept; the o(n) del is only skipped when already last
 		local pool=entity.pool
 		if(pool[#pool]!=player) add(pool,del(pool,player))
+		-- best distance: a candy-cane pole with a flag, drawn behind
+		-- the level so the ground hides its foot (map rows 0-2 are
+		-- empty: the flag always shows). it crosses x=32, santa's
+		-- start, the frame score.distance reaches the record. only
+		-- drawn near the screen: d*8 wraps when d is far away
+		local d=high_distance()-score.distance
+		local x=32+d*8-score.steps
+		if high_distance()>0 and d>-9 and d<16 then
+			fillp(0xff00)
+			rectfill(x,-16,x+1,127,0x78)
+			fillp()
+			print(strings.best[language()],x+2,17,7)
+		end
 		chunk:each("draw")
 		entity:each("draw")
 		if(logo_x > -128) then

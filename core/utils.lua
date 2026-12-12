@@ -45,6 +45,8 @@ strings={
 	play_again={"play again", "jogar novamente"},
 
 	new_high_score={"new high score","novo recorde"},
+	-- \#8: red background, the flag of the best-distance pole
+	best={"\#8BEST","\#8RECORDE"},
 	game_over={"game over","valeu natalina"},
 	achievement_unlocked={"ACHIEVEMENT UNLOCKED","CONQUISTA DESBLOQUEADA"}
 }
