@@ -17,6 +17,7 @@ game_over_scene=scene:extend({
 		-- split coins so no intermediate value exceeds 19998
 		local c = total[2] + score.coins % 10000
 		dset(4, total[1] + score.coins \ 10000 + c \ 10000) dset(5, c % 10000)
+		dset(7, runs() + 1)
 	end,
 -- 5050 73 30
 	update=function(_ENV)
