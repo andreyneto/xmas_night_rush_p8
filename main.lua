@@ -3,6 +3,7 @@ gravity=5
 friction=0.5
 speed=0.9
 music_speed=16
+hitstop=0
 
 function increase_speed()
 	speed += 0.1
@@ -93,6 +94,8 @@ function _init()
 end
 
 function _update()
+	-- hit-stop: freeze everything for a few frames
+	if(hitstop>0) hitstop-=1 return
 	background:update()
 	scene.current:update()
 	foreground:update()

@@ -14,6 +14,9 @@ santa=entity:extend({
 	run_sprite={66,68,70,64,72,74,76,64},
 	run_offset={1,2,0,0,1,2,0,0},
 	dead_sprite=96,
+	-- air poses (placeholders from the run set)
+	jump_sprite=68,
+	fall_sprite=74,
 
 	running=false,
 	jumping=true,
@@ -190,6 +193,9 @@ santa=entity:extend({
 		local o
 		if(is_dead) then
 			s = dead_sprite
+			o = 0
+		elseif not collide_map(_ENV,"down",flags.floor) then
+			s = vertical_speed<0 and jump_sprite or fall_sprite
 			o = 0
 		elseif(running) then
 			s = run_sprite[sprite+1]
