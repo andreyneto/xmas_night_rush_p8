@@ -78,7 +78,7 @@ snow=class:extend({
 	end,
 	update=function(_ENV)
 		local ps = speed == 0 and 1 or speed
-		if scene.current == game_scene then ps *= spd end
+		if getmetatable(scene.current) == game_scene then ps *= spd end
 		y += ps
 		x += sin(off)
 		off+= 0.05
