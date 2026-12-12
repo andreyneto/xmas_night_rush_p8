@@ -1,7 +1,6 @@
 game_scene=scene:extend({
 	logo_x=16,
 	go_time=0,
-	latest_speed=16,
 	init=function(_ENV)
 		log("_init Game")
 		score.reset()

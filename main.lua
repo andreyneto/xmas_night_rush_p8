@@ -1,7 +1,3 @@
--- config
-time_limit=30
-heart_count=50
-
 -- globals
 gravity=5
 friction=0.5
