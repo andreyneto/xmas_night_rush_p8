@@ -1,6 +1,7 @@
 game_scene=scene:extend({
 	logo_x=16,
 	go_time=0,
+	shake=0,
 	init=function(_ENV)
 		log("_init Game")
 		score.reset()
@@ -10,6 +11,7 @@ game_scene=scene:extend({
 		chunk.spawn(chunk.def[2],128)
 		global.speed=0
 		go_time=0
+		shake=0
 		logo_x=16
 		music(1)
 	end,
@@ -31,8 +33,14 @@ game_scene=scene:extend({
 		if not player.is_dead then
 			snowball:each("detect",player,function(obj)
 				player.is_dead = true
+				player.ball = true
 				global.speed = 0
 				obj.spd = 0
+				for i=1,8 do dust({
+					x=obj.x+2,y=obj.y+2,
+					sx=rnd(2)-1,sy=rnd(2)-1.5,
+					clr=rnd{7,6,13},frames=8+rnd(6),
+				}) end
 			end)
 		end
 		-- no pickups after death (death anim still moves santa)
@@ -53,11 +61,24 @@ game_scene=scene:extend({
 			end)
 		end
 		score.adddistance()
+		if shake>0 then
+			shake-=1
+			-- 2px, then 1px, last frame back to 0
+			local a=(shake+3)\4
+			camera(rnd{-a,a},player.y_offset+rnd{-a,a})
+		end
 		if player.is_dead and go_time == 0 then
 			go_time = time()
 			setmusicspeed(16)
 			music(-1)
 			sfx(10)
+			-- snowball: 4f hit-stop, 1 white frame, then 8f shake
+			-- wall: white frame only. pit: nothing
+			if player.ball then
+				global.hitstop=4
+				shake=8
+			end
+			flash=player.ball or player.wall
 		end
 		if go_time > 0 and time()-go_time>=3 then
 			log("game over")
@@ -90,5 +111,6 @@ game_scene=scene:extend({
 			spr(128,logo_x,32+locky,12,3)
 			spr(16,logo_x-8,56+locky,14,2)
 		end
+		if(flash) cls(7) flash=false
 	end,
 })
