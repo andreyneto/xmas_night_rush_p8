@@ -26,5 +26,5 @@ Estado em 12/12/2026 (master `251f4f7`). Os arquivos desta pasta são planos e p
 ## Referência
 Jetpack Joyride é a referência de gameplay (mecânicas, não arte ou nomes).
 
-## Próximas ideias anotadas
-- Lib de conquistas reutilizável, extraída deste jogo, no formato de https://github.com/kevinthompson/highscore-p8 (arquivo base + toast + lista opcionais).
+## To-do (sem plano ainda)
+- [ ] Lib de conquistas reutilizável para outros projetos PICO-8, extraída deste jogo (lista, checagem, save em bits, toast, tela de lista). Modelo: https://github.com/kevinthompson/highscore-p8 do Kevin Thompson, o YouTuber que o dono acompanhava (arquivo base + toast + lista opcionais).
