@@ -66,16 +66,18 @@ game_scene=scene:extend({
 
 	draw=function(_ENV)
 		local locky = player.y_offset
-		add(entity.pool,del(entity.pool,player))
+		-- coin sprites 1..8 at 7.5fps (old per-coin timer: every 4 frames)
+		coin.frame=1+t()*7.5\1%8
+		-- keep player last in the pool (drawn on top). this also makes
+		-- santa update after the other entities, which matters on the
+		-- death frame (santa sets speed=0 mid-pass), so the pool order
+		-- is kept; the o(n) del is only skipped when already last
+		local pool=entity.pool
+		if(pool[#pool]!=player) add(pool,del(pool,player))
 		chunk:each("draw")
-		local gui = {
-			{strings.DISTANCE,score.getdistance(),5},
-			{strings.SCORE,score.getpoints(),86,48},
-			{strings.COINS,score.getcoins(),42,1},
-		}
-		foreach(gui, function (i)
-			counterh(i[3],4+locky,i[1],i[2],i[4])
-		end)
+		counterh(5,4+locky,strings.DISTANCE,score.getdistance())
+		counterh(86,4+locky,strings.SCORE,score.getpoints(),48)
+		counterh(42,4+locky,strings.COINS,score.getcoins(),1)
 		entity:each("draw")
 		if(logo_x > -128) then
 			spr(128,logo_x,32+locky,12,3)

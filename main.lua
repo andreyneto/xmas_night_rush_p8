@@ -104,7 +104,7 @@ end
 
 function _draw()
 	-- background
-	cls(0)
+	-- no cls: background:draw() overwrites the whole screen
 	-- scene
 	background:draw()
 	scene.current:draw()
